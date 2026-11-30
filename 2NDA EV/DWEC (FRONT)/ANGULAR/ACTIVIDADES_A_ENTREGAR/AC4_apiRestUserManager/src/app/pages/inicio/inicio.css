@@ -1,0 +1,17 @@
+
+section.bg-dark {
+  background: linear-gradient(135deg, #212529, #10213d) !important;
+}
+
+section.bg-dark h1 {
+  line-height: 1.2;
+}
+
+section .card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+section .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08) !important;
+}

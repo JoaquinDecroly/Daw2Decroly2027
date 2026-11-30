@@ -4,4 +4,5 @@ export interface IUsuario {
     apellido:string;
     email:string;
     imagen:string;
+    favorito:boolean;
 }

@@ -1,1 +1,35 @@
-<p>lista-usuarios works!</p>
+<div class="container py-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold">Catálogo de videojuegos</h2>
+      <p class="text-muted">Explora y administra tus videojuegos.</p>
+    </div>
+
+    <a [routerLink]="['/usuarios/crear']" class="btn btn-primary">
+      <i class="bi bi-plus-circle me-1"></i>
+      Añadir usuario
+    </a>
+  </div>
+
+  <div class="row g-4">
+
+    @for (usuario of obtenerUsuarios(); track usuario.id) {
+      <div class="col-md-6 col-lg-4">
+        <app-user-card
+          [usuario]="usuario"
+          (favorito)="aFavoritos($event)"
+          (eliminar)="eliminarUsuario($event)"
+          (editar)="editarUsuario($event)"
+        />
+      </div>
+    } @empty {
+      <div class="col-12">
+        <div class="alert alert-info text-center">
+          No hay usuarios disponibles.
+        </div>
+      </div>
+    }
+
+  </div>
+</div>

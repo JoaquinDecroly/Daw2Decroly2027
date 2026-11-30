@@ -1,1 +1,57 @@
-<p>footer works!</p>
+
+<footer class="footer bg-dark text-white mt-auto">
+  <div class="container py-4">
+
+    <div class="row align-items-center gy-3">
+
+      <!-- Marca -->
+      <div class="col-md-5 text-center text-md-start">
+        <h5 class="fw-bold mb-1">
+          <span class="text-primary">DECROLY</span>MANAGER
+        </h5>
+        <p class="text-secondary small mb-0">
+          Gestión sencilla y organizada de usuarios.
+        </p>
+      </div>
+
+      <!-- Enlaces -->
+      <div class="col-md-4">
+        <ul class="nav justify-content-center">
+          <li class="nav-item">
+            <a class="nav-link text-secondary" [routerLink]="['/inicio']">
+              Inicio
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-secondary" [routerLink]="['/usuarios']">
+              Usuarios
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-secondary" [routerLink]="['/favoritos']">
+              Favoritos
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Copyright -->
+      <div class="col-md-3 text-center text-md-end">
+        <small class="text-secondary">
+          © {{ anio }} Decroly Manager
+        </small>
+        <div class="small text-secondary mt-1">
+          Desarrollado con Angular
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="border-secondary my-3">
+
+    <p class="text-center text-secondary small mb-0">
+      Aplicación de gestión de usuarios · 2º DAW
+    </p>
+
+  </div>
+</footer>

@@ -1,9 +1,42 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { UserManager } from '../../services/user-manager';
+import { Router, RouterLink } from '@angular/router';
+import { UserCard } from '../../components/user-card/user-card';
 
 @Component({
-  imports: [],
+  imports: [UserCard, RouterLink],
   selector: 'app-lista-usuarios',
   styleUrl: './lista-usuarios.css',
   templateUrl: './lista-usuarios.html',
 })
-export class ListaUsuarios {}
+export class ListaUsuarios {
+  userManager = inject(UserManager);
+
+  private router = inject(Router);
+
+  obtenerUsuarios() {
+    return this.userManager.usuarios;
+  }
+
+  aFavoritos(id: number) {
+    const user = this.userManager.obtenerUsuario(id);
+
+    if (!user) {
+      return;
+    }
+
+    if (user.favorito) {
+      this.userManager.eliminarFavorito(id);
+    } else {
+      this.userManager.anadirFavorito(id);
+    }
+  }
+
+  eliminarUsuario(id: number) {
+    this.userManager.eliminarUsuario(id);
+  }
+
+  editarUsuario(id: number) {
+    this.router.navigate(['/usuarios/editar', id]);
+  }
+}
