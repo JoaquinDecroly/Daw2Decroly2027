@@ -7,28 +7,44 @@ export class UserManager {
         {
             id: 1,
             nombre:"AAA",
-            apellido:"aaa"
+            apellido:"aaa",
+            email: "AAAaaa@gmail.com",
+            imagen: ""
         },
         {
            id: 2,
             nombre:"BBB",
-            apellido:"bbb" 
+            apellido:"bbb",
+            email: "AAAaaa@gmail.com",
+            imagen: "" 
         },
         {
            id: 3,
             nombre:"CCC",
-            apellido:"ccc1" 
+            apellido:"ccc1",
+            email: "AAAaaa@gmail.com",
+            imagen: "" 
         },
         {
            id: 4,
             nombre:"DDD",
-            apellido:"ddd" 
+            apellido:"ddd",
+            email: "AAAaaa@gmail.com",
+            imagen: ""
         }
     ];
 
 
     agregarUsuario(usuario:IUsuario){
-        this.usuarios.push(usuario);
+        const index = this.usuarios.findIndex((u) =>
+            u.id === usuario.id
+        );
+
+        if (index !== -1) {
+            this.usuarios[index] = usuario;
+        } else {
+            this.usuarios.push(usuario);
+        }
     }
 
     eliminarUsuario(id:number){
