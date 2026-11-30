@@ -208,7 +208,7 @@ Más que una colección de archivos, es un recorrido por las diferentes etapas d
 
 <!-- AUTO-ENV:START -->
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=git,github,maven,nodejs,spring,bootstrap&perline=8" alt="Entorno de desarrollo"/>
+  <img src="https://skillicons.dev/icons?i=git,github,idea,maven,nodejs,spring,bootstrap&perline=8" alt="Entorno de desarrollo"/>
 </p>
 <!-- AUTO-ENV:END -->
 
