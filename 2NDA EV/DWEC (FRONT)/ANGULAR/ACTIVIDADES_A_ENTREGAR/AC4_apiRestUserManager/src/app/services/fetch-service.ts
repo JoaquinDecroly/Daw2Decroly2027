@@ -5,7 +5,7 @@ import { IUsuario } from '../interfaces/iusuario.interfaces';
 export class FetchService {
 
     private usuarios: IUsuario[];
-    private url: string = "";
+    private url: string = "https://peticiones.online/users";
     private id: number;
 
     constructor() {
