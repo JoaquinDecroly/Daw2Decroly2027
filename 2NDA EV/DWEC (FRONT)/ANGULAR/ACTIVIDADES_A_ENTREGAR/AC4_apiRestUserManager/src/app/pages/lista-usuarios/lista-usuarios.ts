@@ -39,4 +39,8 @@ export class ListaUsuarios {
   editarUsuario(id: number) {
     this.router.navigate(['/usuarios/editar', id]);
   }
+
+  verDetalle(id: number){
+    this.router.navigate(['/usuarios/detalle', id]);
+  }
 }

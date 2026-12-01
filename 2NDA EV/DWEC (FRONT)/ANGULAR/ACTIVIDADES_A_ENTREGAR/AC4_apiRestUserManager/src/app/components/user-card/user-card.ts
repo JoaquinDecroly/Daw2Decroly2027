@@ -15,4 +15,6 @@ export class UserCard {
   @Output() eliminar = new EventEmitter<number>();
 
   @Output() favorito = new EventEmitter<number>();
+
+  @Output() verDetalle = new EventEmitter<number>();
 }

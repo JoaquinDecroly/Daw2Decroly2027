@@ -59,6 +59,14 @@
       </button>
 
       <button
+        class="btn btn-outline-info btn-sm w-100"
+        (click)="verDetalle.emit(usuario.id)"
+      >
+        <i class="bi bi-eye me-1"></i>
+        Ver detalle
+      </button>
+
+      <button
         class="btn btn-outline-warning btn-sm w-100"
         (click)="favorito.emit(usuario.id)"
       >
