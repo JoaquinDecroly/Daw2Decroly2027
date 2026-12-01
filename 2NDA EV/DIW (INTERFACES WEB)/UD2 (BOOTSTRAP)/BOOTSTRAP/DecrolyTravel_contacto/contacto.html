@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decroly Travel</title>
+  <meta name="description" content="Paquetes, escapadas y actividades para tu próxima aventura.">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet" integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+  <link href="styles/style.css" rel="stylesheet">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+
+  <!-- ---------- 1. Navbar ---------- -->
+  <header>
+    <nav class="navbar lg:navbar-expand bg-white border-bottom travel-navbar" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-3 fw-bold" href="index.html">
+          <img src="resources/logo/logo.svg" alt="" width="64" height="40">
+          <span><span class="text-navy">Decroly</span> <span class="text-brand fw-normal">Travel</span></span>
+        </a>
+
+        <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer"
+                data-bs-target="#menuPrincipal" aria-controls="menuPrincipal"
+                aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon" aria-hidden="true"></span>
+        </button>
+
+        <dialog class="drawer drawer-end" tabindex="-1" id="menuPrincipal" aria-labelledby="menuPrincipalTitulo">
+          <div class="drawer-header">
+            <h2 class="drawer-title fs-lg" id="menuPrincipalTitulo">Menú</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Cerrar menú"></button>
+          </div>
+          <div class="drawer-body">
+            <ul class="navbar-nav lg:ms-auto lg:align-items-center lg:gap-2">
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="index.html">Inicio</a></li>
+              <li class="nav-item"><a class="nav-link" href="sobre-nosotros.html">Sobre nosotros</a></li>
+              <li class="nav-item"><a class="nav-link" href="reservas.html">Reservas</a></li>
+              <li class="nav-item"><a class="nav-link active" href="contacto.html">Contacto</a></li>
+            </ul>
+            <a class="btn-solid btn-navy btn-lg fw-semibold px-9 lg:ms-7" href="cuenta.html">Mi cuenta</a>
+          </div>
+        </dialog>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+
+  <!-- Columnas -->
+    <div
+      class="row justify-content-center align-items-center g-1"
+    >
+    <!-- Columna 1 -->
+        <div class="col md-7">
+        <!-- Hero -->
+          <section class="travel-hero" aria-labelledby="heroTitulo">
+          <div class="container">
+            <h1 id="heroTitulo" class="travel-hero-title fw-bold text-uppercase mb-5">
+              <span class="d-block mb-2">Estamos aquí</span>
+              <span class="d-block"><small>para ayudarte</small></span>
+            </h1>
+            <p class="fs-xl mb-7">Cuentanos tus planes: te orientaremos en la elección de tu viaje.</p>
+          </div>
+        </section>
+          
+          <!-- Datos de contacto -->
+          <div class="border rounded-8 mt-2 shadow-sm p-4">
+            <h3 class="mb-3">Datos de contacto</h3>
+
+            <p class="mb-2">
+                <i class="bi bi-telephone me-2"></i>
+                Teléfono: +34 942 123 456
+            </p>
+
+            <p class="mb-2">
+                <i class="bi bi-envelope me-2"></i>
+                Email: info@decrolytravel.com
+            </p>
+
+            <p class="mb-0">
+                <i class="bi bi-clock me-2"></i>
+                Horario: lunes a viernes, 9:00-18:00
+            </p>
+            </div>
+
+            <div class="border rounded-8 mt-2 shadow-sm p-8">
+              <iframe src="" frameborder="0"></iframe>
+            </div>
+      
+      
+      
+      
+      </div>
+
+      <!-- Columna 2 -->
+      <div class="col md-5">
+      
+      
+      
+      
+      
+      
+      
+      
+      </div>
+    </div>
+    
+  </main>
+
+  <!-- ---------- 6. Pie ---------- -->
+  <footer class="travel-footer fixed-bottom">
+    <div class="container d-flex flex-column md:flex-row justify-content-between md:align-items-center gap-5 py-7">
+      <div>
+        <p class="fs-lg fw-bold mb-0">Decroly Travel</p>
+        <p class="fs-sm mb-0">Tu próxima aventura empieza aquí</p>
+      </div>
+      <nav aria-label="Enlaces del pie">
+        <ul class="nav">
+          <li class="nav-item"><a class="nav-link" href="aviso-legal.html">Aviso legal</a></li>
+          <li class="nav-item"><a class="nav-link" href="privacidad.html">Privacidad</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Redes sociales</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+  
+</body>
+</html>
