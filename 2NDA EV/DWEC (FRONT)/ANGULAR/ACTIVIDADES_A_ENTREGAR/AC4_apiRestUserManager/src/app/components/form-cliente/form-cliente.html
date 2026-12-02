@@ -25,6 +25,15 @@
             }
           </div>
 
+
+          <div class="mb-3">
+            <label for="username" class="form-label">Nombre de usuario</label>
+            <input id="username" type="text" class="form-control" formControlName="username">
+            @if(formulario.controls['username'].invalid && formulario.controls['username'].touched){
+              <div class="text-danger small">Introduce un usuario válido (mínimo 2 caracteres).</div>
+            }
+          </div>
+
           <div class="mb-3">
             <label for="email" class="form-label">Correo electrónico</label>
             <input id="email" type="email" class="form-control" formControlName="email">

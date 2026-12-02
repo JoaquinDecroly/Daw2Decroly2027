@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { UserManager } from '../../services/user-manager';
 import { IUsuario } from '../../interfaces/iusuario.interfaces';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, FormControl } from '@angular/forms';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
@@ -28,6 +28,7 @@ export class FormCliente {
   ///////////////////
   nombre:string = "";
   apellido:string = "";
+  username:string = "";
   email:string = "";
   imagen:string = "";
 
@@ -40,12 +41,12 @@ export class FormCliente {
     this.formulario = this.formBuilder.group({
       nombre: ['', [Validators.required, Validators.minLength(2)]],
       apellido: ['', [Validators.required, Validators.minLength(2)]],
+      username: ['', [Validators.required, Validators.minLength(2)]],
       email: ['', [Validators.required, Validators.email]],
       imagen: ['', [Validators.required, Validators.pattern(/^https?:\/\/.+/)]]
     });
     
   }
-
 
 
   guardarUserForm() {
@@ -61,6 +62,7 @@ export class FormCliente {
         id: this.usuarioEditar.id,
         nombre: datosFormulario.nombre,
         apellido: datosFormulario.apellido,
+        username: datosFormulario.username,
         email: datosFormulario.email,
         imagen: datosFormulario.imagen,
         favorito: this.usuarioEditar.favorito
@@ -76,6 +78,7 @@ export class FormCliente {
         id: ultimoId + 1,
         nombre: datosFormulario.nombre,
         apellido: datosFormulario.apellido,
+        username: datosFormulario.username,
         email: datosFormulario.email,
         imagen: datosFormulario.imagen,
         favorito: false
@@ -99,11 +102,13 @@ export class FormCliente {
     if (user) {
       this.modoEdicion = true;
       this.usuarioEditar = user;
-      this.formulario.patchValue({
-        nombre: user.nombre,
-        apellido: user.apellido,
-        email: user.email,
-        imagen: user.imagen
+
+      this.formulario = new FormGroup({
+        nombre : new FormControl(user.nombre),
+        apellido : new FormControl(user.apellido),
+        username : new FormControl(user.username),
+        email : new FormControl(user.email),
+        imagen : new FormControl(user.imagen)
       });
     }
   }
