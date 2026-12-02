@@ -11,7 +11,6 @@ import { UserCard } from '../../components/user-card/user-card';
   templateUrl: './inicio.html',
 })
 export class Inicio {
-
   userManager = inject(UserManager);
 
   private router = inject(Router);
@@ -44,6 +43,10 @@ export class Inicio {
 
   editarUsuario(id: number) {
     this.router.navigate(['/usuarios/editar', id]);
+  }
+
+  verDetalle(id: number) {
+    this.router.navigate(['/usuarios/detalle', id])
   }
 
 }
