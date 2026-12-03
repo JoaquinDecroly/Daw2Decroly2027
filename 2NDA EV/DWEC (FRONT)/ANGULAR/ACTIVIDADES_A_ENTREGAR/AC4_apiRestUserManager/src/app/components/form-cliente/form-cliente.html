@@ -50,6 +50,16 @@
             }
           </div>
 
+          <div class="mb-3">
+            <label for="password" class="form-label">Contraseña</label>
+            <input type="password" name="password" id="password" formControlName="password">
+            @if (formulario.controls['password'].invalid && formulario.controls['password'].touched) {
+              <div class="text-danger small">Introduce la contraseña de tu usuario.</div>
+            }
+          </div>
+
+          
+
           <div class="d-flex justify-content-end gap-2">
             <button type="button" class="btn btn-secondary" [routerLink]="['/usuarios']">
               Cancelar

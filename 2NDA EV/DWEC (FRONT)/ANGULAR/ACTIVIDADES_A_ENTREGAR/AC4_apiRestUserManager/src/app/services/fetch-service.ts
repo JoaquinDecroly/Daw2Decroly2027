@@ -1,5 +1,6 @@
 import { Service } from '@angular/core';
 import { IUsuario } from '../interfaces/iusuario.interfaces';
+import { IUsuarioTodo } from '../interfaces/iusuario-todo.interfaces';
 
 @Service()
 export class FetchService {
@@ -18,14 +19,24 @@ export class FetchService {
         return this.usuarios;
     }
 
-    private fetch() {
-        fetch(this.url)
-            .then(response => response.json())
-            .then(datos => {
-                datos.forEach((element: any) => {
-                    let usuario: IUsuario = element as IUsuario;
-                    this.usuarios.push(usuario);
-                });
+    fetch() {
+        return fetch(this.url)
+            .then((response) => {
+                console.log('Estado HTTP:', response.status);
+            return response.json();
+            })
+            .then((datos: IUsuarioTodo[]) => {
+                console.log('Datos originales de la API:', datos);
+
+                this.usuarios = datos.map((element) => element.data);
+
+                console.log('Usuarios transformados:', this.usuarios);
+
+            return this.usuarios;
+            })
+            .catch((error) => {
+                console.error('Error al obtener los usuarios:', error);
+            return [];
             });
     }
 }
