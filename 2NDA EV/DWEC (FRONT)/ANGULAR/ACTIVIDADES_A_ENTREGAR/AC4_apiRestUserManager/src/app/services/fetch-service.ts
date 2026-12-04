@@ -6,7 +6,7 @@ import { IUsuarioTodo } from '../interfaces/iusuario-todo.interfaces';
 export class FetchService {
 
     private usuarios: IUsuario[];
-    private url: string = "https://peticiones.online/users";
+    private url: string = "https://peticiones.online/api/users";
     private id: number;
 
     constructor() {
@@ -25,10 +25,13 @@ export class FetchService {
                 console.log('Estado HTTP:', response.status);
             return response.json();
             })
-            .then((datos: IUsuarioTodo[]) => {
+            .then((datos: IUsuarioTodo) => {
                 console.log('Datos originales de la API:', datos);
 
-                this.usuarios = datos.map((element) => element.data);
+                this.usuarios = datos.results.map((usuario) => ({
+                    ...usuario,
+                    favorito: false
+                }));
 
                 console.log('Usuarios transformados:', this.usuarios);
 

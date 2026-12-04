@@ -10,17 +10,17 @@
       <div class="card-body p-4">
         <form [formGroup]="formulario" (ngSubmit)="guardarUserForm()">
           <div class="mb-3">
-            <label for="nombre" class="form-label">Nombre</label>
-            <input id="nombre" type="text" class="form-control" formControlName="nombre">
-            @if (formulario.controls['nombre'].invalid && formulario.controls['nombre'].touched) {
+            <label for="first_name" class="form-label">Nombre</label>
+            <input id="first_name" type="text" class="form-control" formControlName="first_name">
+            @if (formulario.controls['first_name'].invalid && formulario.controls['first_name'].touched) {
               <div class="text-danger small">Introduce un nombre válido (mínimo 2 caracteres).</div>
             }
           </div>
 
           <div class="mb-3">
-            <label for="apellido" class="form-label">Apellido</label>
-            <input id="apellido" type="text" class="form-control" formControlName="apellido">
-            @if (formulario.controls['apellido'].invalid && formulario.controls['apellido'].touched) {
+            <label for="last_name" class="form-label">Apellido</label>
+            <input id="last_name" type="text" class="form-control" formControlName="last_name">
+            @if (formulario.controls['last_name'].invalid && formulario.controls['last_name'].touched) {
               <div class="text-danger small">Introduce un apellido válido (mínimo 2 caracteres).</div>
             }
           </div>
@@ -43,9 +43,9 @@
           </div>
 
           <div class="mb-3">
-            <label for="imagen" class="form-label">URL de la imagen</label>
-            <input id="imagen" type="url" class="form-control" formControlName="imagen">
-            @if (formulario.controls['imagen'].invalid && formulario.controls['imagen'].touched) {
+            <label for="image" class="form-label">URL de la imagen</label>
+            <input id="image" type="url" class="form-control" formControlName="image">
+            @if (formulario.controls['image'].invalid && formulario.controls['image'].touched) {
               <div class="text-danger small">Introduce la URL de una imagen.</div>
             }
           </div>

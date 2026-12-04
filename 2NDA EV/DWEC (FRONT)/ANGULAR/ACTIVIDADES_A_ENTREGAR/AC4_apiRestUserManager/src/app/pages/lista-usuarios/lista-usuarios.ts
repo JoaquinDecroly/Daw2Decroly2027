@@ -52,8 +52,7 @@ export class ListaUsuarios {
     //Add 'implements OnInit' to the class.
     // this.users.fetchUsers() = this.userManager.usuarios;
     this.users.fetch().then((usuarios)=> {
-      console.log('Usuarios recibidas:', usuarios);
-      console.log('Lista del servicio:', this.userManager.usuarios);
+      this.userManager.cargarUsuarios(usuarios);
     });
   }
 }

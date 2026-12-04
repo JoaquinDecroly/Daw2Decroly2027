@@ -5,5 +5,5 @@ export interface IUsuarioTodo {
     per_page:number;
     total:number;
     total_pages:number;
-    data:IUsuario;
+    results:Omit<IUsuario, 'favorito'>[];
 }
