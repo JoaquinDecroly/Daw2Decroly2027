@@ -2,7 +2,7 @@
 
 # 🏭 DASP · Sectores Productivos
 
-### 2º DAW · Digitalización aplicada a los sectores productivos
+### 2º DAW · Segunda evaluación
 
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&duration=2800&pause=900&color=34D399&center=true&vCenter=true&width=700&lines=Entender+la+econom%C3%ADa+digital;Conocer+las+tecnolog%C3%ADas+habilitadoras;Transformar+procesos+productivos;Digitalizar+de+forma+sostenible" alt="Typing SVG">
 
