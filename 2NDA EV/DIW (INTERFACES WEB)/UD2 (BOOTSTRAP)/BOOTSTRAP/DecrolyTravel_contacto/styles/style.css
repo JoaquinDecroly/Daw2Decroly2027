@@ -302,6 +302,7 @@ button.btn-outline.btn-solid.theme-primary.container-fluid.mb-1.col-9.btn.positi
     --bs-nav-link-hover-bg: transparent;
     --bs-nav-link-padding-x: .75rem;
     margin-inline: -.75rem;
+    position: relative;
   }
   .travel-footer .nav-link:hover {
     text-decoration: underline;
