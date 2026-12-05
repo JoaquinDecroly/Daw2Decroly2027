@@ -47,12 +47,5 @@ export class ListaUsuarios {
     this.router.navigate(['/usuarios/detalle', id]);
   }
 
-  ngOnInit(): void {
-    //Called after the constructor, initializing input properties, and the first call to ngOnChanges.
-    //Add 'implements OnInit' to the class.
-    // this.users.fetchUsers() = this.userManager.usuarios;
-    this.users.fetch().then((usuarios)=> {
-      this.userManager.cargarUsuarios(usuarios);
-    });
-  }
+  
 }
