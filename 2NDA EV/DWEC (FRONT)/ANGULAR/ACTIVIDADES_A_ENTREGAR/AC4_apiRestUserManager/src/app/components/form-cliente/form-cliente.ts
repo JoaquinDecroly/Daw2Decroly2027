@@ -4,6 +4,7 @@ import { UserManager } from '../../services/user-manager';
 import { IUsuario } from '../../interfaces/iusuario.interfaces';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, FormControl } from '@angular/forms';
 
+
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-form-cliente',
@@ -25,6 +26,8 @@ export class FormCliente {
   ///////////////////////////
   
   modoEdicion: boolean = false;
+
+  showPassword = false;
   ///////////////////
   nombre:string = "";
   apellido:string = "";
