@@ -2,13 +2,17 @@
   <div class="col-lg-8">
     <div class="card shadow-sm">
       <div class="card-header bg-dark text-white p-3">
+        <!-- TEXTO (SEGÚN EXISTA O NO EL USUARIO)-> ACTUALIZAR/AÑADIR -->
         <h4 class="mb-0">
           {{ modoEdicion ? 'Editar usuario' : 'Añadir usuario' }}
         </h4>
       </div>
 
       <div class="card-body p-4">
+  <!-- INICIO FORMULARIO -->
         <form [formGroup]="formulario" (ngSubmit)="guardarUserForm()">
+          
+          <!-- NOMBRE -->
           <div class="mb-3">
             <label for="first_name" class="form-label">Nombre</label>
             <input id="first_name" type="text" class="form-control" formControlName="first_name">
@@ -17,6 +21,7 @@
             }
           </div>
 
+          <!-- APELLIDO -->
           <div class="mb-3">
             <label for="last_name" class="form-label">Apellido</label>
             <input id="last_name" type="text" class="form-control" formControlName="last_name">
@@ -25,7 +30,7 @@
             }
           </div>
 
-
+          <!-- NOMBRE DE USUARIO -->
           <div class="mb-3">
             <label for="username" class="form-label">Nombre de usuario</label>
             <input id="username" type="text" class="form-control" formControlName="username">
@@ -34,6 +39,7 @@
             }
           </div>
 
+          <!-- EMAIL -->
           <div class="mb-3">
             <label for="email" class="form-label">Correo electrónico</label>
             <input id="email" type="email" class="form-control" formControlName="email">
@@ -42,6 +48,7 @@
             }
           </div>
 
+          <!-- IMAGEN -->
           <div class="mb-3">
             <label for="image" class="form-label">URL de la imagen</label>
             <input id="image" type="url" class="form-control" formControlName="image">
@@ -50,20 +57,29 @@
             }
           </div>
 
+          <!-- CONTRASEÑA -->
           <div class="mb-3">
             <label for="password" class="form-label">Contraseña</label>
-            <input type="password" name="password" id="password" formControlName="password">
+            <div class="input-group">
+              <input [type]="showPassword ? 'text' : 'password'" name="password"
+                id="password" formControlName="password" class="form-control">
+              <span class="input-group-text" (click)="showPassword = !showPassword" style="cursor: pointer;">
+                <i class="bi" [class]="showPassword ? 'bi-eye-slash-fill' : 'bi-eye-fill'"></i>
+              </span>
+            </div>
             @if (formulario.controls['password'].invalid && formulario.controls['password'].touched) {
               <div class="text-danger small">Introduce la contraseña de tu usuario.</div>
             }
           </div>
 
           
-
           <div class="d-flex justify-content-end gap-2">
+            <!-- BOTON CANCELAR -->
             <button type="button" class="btn btn-secondary" [routerLink]="['/usuarios']">
               Cancelar
             </button>
+
+            <!-- BOTON GUARDAR (ACTUALIZAR USUARIO/CREAR) -->
             <button type="submit" class="btn btn-primary" [disabled]="formulario.invalid">
               {{ modoEdicion ? 'Actualizar usuario' : 'Guardar usuario' }}
             </button>
