@@ -1,0 +1,428 @@
+
+/* =========================================
+   PORTAL DE USUARIO - DECROLY TRAVEL
+========================================= */
+
+:root {
+    --account-navy: #103f5e;
+    --account-dark: #0c3049;
+    --account-teal: #008f9e;
+    --account-orange: #ff8050;
+    --account-light: #f0f4f6;
+    --account-border: #d5e1e8;
+    --account-text: #173c58;
+    --account-muted: #66839c;
+}
+
+/* HERO */
+
+.account-hero {
+    position: relative;
+    padding: 25px 0;
+    color: white;
+    background:
+        linear-gradient(90deg, rgba(10, 48, 69, .65), rgba(0, 143, 158, .15)),
+        linear-gradient(160deg, #6d9eae, #b9dce6 65%, #418e9c);
+    overflow: hidden;
+}
+
+.account-hero h1 {
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.account-hero p {
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.account-section {
+    padding-top: 20px;
+    padding-bottom: 25px;
+}
+
+/* ETIQUETAS DE ESTADO */
+
+.account-state-title {
+    color: white;
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: .95rem;
+    margin-bottom: 13px;
+}
+
+.state-navy {
+    background: var(--account-navy);
+}
+
+.state-teal {
+    background: var(--account-teal);
+}
+
+/* LOGIN */
+
+.account-login-card {
+    border: 1px solid var(--account-border);
+    border-radius: 12px;
+    padding: 22px;
+    height: calc(100% - 45px);
+    background: white;
+}
+
+.account-login-card h2 {
+    color: var(--account-navy);
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.account-tabs {
+    display: flex;
+    gap: 9px;
+    margin-bottom: 25px;
+}
+
+.account-tab {
+    flex: 1;
+    border: none;
+    border-radius: 9px;
+    padding: 10px;
+    background: var(--account-light);
+    color: var(--account-text);
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+.account-tab:hover {
+    background: #e2edf1;
+}
+
+.account-tab.active {
+    background: var(--account-teal);
+    color: white;
+}
+
+.account-form .form-label {
+    color: var(--account-muted);
+    font-weight: 500;
+    margin-left: 2px;
+}
+
+.account-form .form-control {
+    border: 1px solid var(--account-border);
+    border-radius: 9px;
+    padding: 11px 14px;
+    color: var(--account-text);
+}
+
+.account-form .form-control:focus {
+    border-color: var(--account-teal);
+    box-shadow: 0 0 0 3px rgba(0, 143, 158, .12);
+}
+
+.forgot-password {
+    text-align: right;
+    margin: 15px 0;
+}
+
+.forgot-password a {
+    color: var(--account-teal);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+.btn-action {
+    background: var(--account-orange);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+.btn-action:hover {
+    background: #ef7043;
+    color: white;
+}
+
+.login-error {
+    color: #ef5260;
+    font-size: .85rem;
+    margin: 12px 0 0;
+}
+
+/* DASHBOARD */
+
+.account-dashboard {
+    display: grid;
+    grid-template-columns: 215px minmax(0, 1fr);
+    gap: 16px;
+    border: 1px solid var(--account-border);
+    border-radius: 12px;
+    padding: 10px;
+    background: white;
+    height: calc(100% - 45px);
+}
+
+/* MENÚ LATERAL */
+
+.account-sidebar {
+    background: var(--account-light);
+    border-radius: 10px;
+    padding: 12px 8px;
+}
+
+.account-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--account-navy);
+    font-size: 1.05rem;
+    padding: 0 8px 18px;
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--account-teal);
+    color: white;
+    font-size: 1.2rem;
+}
+
+.account-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.account-menu a {
+    padding: 11px 14px;
+    border-radius: 8px;
+    color: var(--account-text);
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.account-menu a:hover,
+.account-menu a.active {
+    background: #e2f3f5;
+    color: var(--account-teal);
+    font-weight: 600;
+}
+
+/* CONTENIDO DEL USUARIO */
+
+.account-content {
+    min-width: 0;
+    padding: 10px 6px;
+}
+
+.account-content h2 {
+    color: var(--account-navy);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 17px;
+}
+
+/* RESERVAS */
+
+.reservation-card {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 16px;
+    padding: 9px;
+    border: 1px solid var(--account-border);
+    border-radius: 11px;
+    margin-bottom: 25px;
+}
+
+.reservation-image img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.reservation-info h3 {
+    color: var(--account-navy);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.reservation-info p {
+    color: var(--account-muted);
+    font-size: .9rem;
+    margin-bottom: 7px;
+}
+
+.reservation-status {
+    display: block;
+    color: #00a879;
+    font-size: .9rem;
+    margin-bottom: 10px;
+}
+
+.reservation-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-teal,
+.btn-cancel {
+    flex: 1;
+    text-align: center;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 10px;
+    color: white;
+    text-decoration: none;
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.btn-teal {
+    background: var(--account-teal);
+}
+
+.btn-teal:hover {
+    background: #007783;
+    color: white;
+}
+
+.btn-cancel {
+    background: var(--account-orange);
+}
+
+.btn-cancel:hover {
+    background: #ef7043;
+}
+
+/* FAVORITOS */
+
+.favorites-section h2 {
+    margin-bottom: 12px;
+}
+
+.favorite-card {
+    border: 1px solid var(--account-border);
+    border-radius: 9px;
+    padding: 5px;
+    overflow: hidden;
+    height: 100%;
+    transition: .2s ease;
+}
+
+.favorite-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(16, 63, 94, .10);
+}
+
+.favorite-card img {
+    width: 100%;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.favorite-card h3 {
+    color: var(--account-navy);
+    font-size: .9rem;
+    font-weight: 600;
+    margin: 6px 4px 3px;
+}
+
+/* ENLACES INFERIORES */
+
+.account-bottom-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+    color: var(--account-muted);
+    font-size: .85rem;
+}
+
+.account-bottom-links a {
+    color: var(--account-muted);
+    text-decoration: none;
+}
+
+.account-bottom-links a:hover {
+    color: var(--account-teal);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+
+    .account-dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .account-sidebar {
+        padding: 12px;
+    }
+
+    .account-menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .account-content {
+        padding: 12px 5px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .account-hero {
+        padding: 30px 0;
+    }
+
+    .account-login-card {
+        padding: 17px;
+    }
+
+    .account-state-title {
+        font-size: .8rem;
+    }
+
+    .reservation-card {
+        grid-template-columns: 1fr;
+    }
+
+    .reservation-image img {
+        height: 170px;
+    }
+
+    .account-menu {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .favorite-card img {
+        height: 65px;
+    }
+
+    .favorite-card h3 {
+        font-size: .78rem;
+    }
+
+    .reservation-actions {
+        flex-direction: column;
+    }
+}
