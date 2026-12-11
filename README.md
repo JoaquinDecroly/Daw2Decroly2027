@@ -198,7 +198,7 @@ Más que una colección de archivos, es un recorrido por las diferentes etapas d
 
 <!-- AUTO-STACK:START -->
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=html,java,ts,css,js,php&perline=8" alt="Lenguajes detectados"/>
+  <img src="https://skillicons.dev/icons?i=html,java,css,ts,js,php&perline=8" alt="Lenguajes detectados"/>
 </p>
 <!-- AUTO-STACK:END -->
 
