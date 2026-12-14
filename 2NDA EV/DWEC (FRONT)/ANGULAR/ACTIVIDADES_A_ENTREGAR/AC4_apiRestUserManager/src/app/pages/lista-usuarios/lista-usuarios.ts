@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { UserManager } from '../../services/user-manager';
 import { Router, RouterLink } from '@angular/router';
 import { UserCard } from '../../components/user-card/user-card';
-import { FetchService } from '../../services/fetch-service';
+import { HttpService } from '../../services/http-service';
 
 @Component({
   imports: [UserCard, RouterLink],
@@ -13,7 +13,9 @@ import { FetchService } from '../../services/fetch-service';
 export class ListaUsuarios {
   userManager = inject(UserManager);
 
-  private users = inject(FetchService);
+  private users = inject(HttpService);
+
+  private httpClient = inject(HttpService);
 
   private router = inject(Router);
 
@@ -37,6 +39,7 @@ export class ListaUsuarios {
 
   eliminarUsuario(id: number) {
     this.userManager.eliminarUsuario(id);
+    this.httpClient.deleteUser(id);
   }
 
   editarUsuario(id: number) {

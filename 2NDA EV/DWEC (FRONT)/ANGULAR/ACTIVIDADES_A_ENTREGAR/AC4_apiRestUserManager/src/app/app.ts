@@ -4,6 +4,7 @@ import { Navbar } from './components/navbar/navbar';
 import { Footer } from './components/footer/footer';
 import { FetchService } from './services/fetch-service';
 import { UserManager } from './services/user-manager';
+import { HttpService } from './services/http-service';
 
 @Component({
   imports: [RouterOutlet, Navbar, Footer],
@@ -18,12 +19,22 @@ export class App {
 
   private users = inject(FetchService);
 
+  private httpClient = inject(HttpService);
+
   ngOnInit(): void {
     //Called after the constructor, initializing input properties, and the first call to ngOnChanges.
     //Add 'implements OnInit' to the class.
     // this.users.fetchUsers() = this.userManager.usuarios;
-    this.users.fetch().then((usuarios)=> {
+    if(this.httpClient.fetchUsersBack() == null){
+            this.users.fetch().then((usuarios)=> {
+            this.userManager.cargarUsuarios(usuarios);
+            this.httpClient.addUsersArray(usuarios);
+          });
+    }else{
+      this.users.fetch().then((usuarios)=> {
       this.userManager.cargarUsuarios(usuarios);
     });
+    }
+    
   }
 }
