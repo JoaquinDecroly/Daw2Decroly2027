@@ -1,6 +1,5 @@
 import { inject, Service, signal } from '@angular/core';
 import { IUsuario } from '../interfaces/iusuario.interfaces';
-import { FetchService } from './fetch-service';
 
 @Service()
 export class UserManager {

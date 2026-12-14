@@ -4,6 +4,7 @@ import { Navbar } from './components/navbar/navbar';
 import { Footer } from './components/footer/footer';
 import { FetchService } from './services/fetch-service';
 import { UserManager } from './services/user-manager';
+import { HttpService } from './services/http-service';
 
 @Component({
   imports: [RouterOutlet, Navbar, Footer],
@@ -14,16 +15,18 @@ import { UserManager } from './services/user-manager';
 export class App {
   protected readonly title = signal('AC4_apiRestUserManager');
 
-  private userManager = inject(UserManager);
+  private userManager = inject(HttpService);
 
-  private users = inject(FetchService);
+  private httpClient = inject(HttpService);
 
   ngOnInit(): void {
     //Called after the constructor, initializing input properties, and the first call to ngOnChanges.
     //Add 'implements OnInit' to the class.
     // this.users.fetchUsers() = this.userManager.usuarios;
-    this.users.fetch().then((usuarios)=> {
-      this.userManager.cargarUsuarios(usuarios);
-    });
+    this.httpClient.fetchUsersAPIExterna().subscribe({
+      next: (response)=> {
+        console.log()
+      }
+    })
   }
 }
