@@ -39,7 +39,14 @@ export class ListaUsuarios {
 
   eliminarUsuario(id: number) {
     this.userManager.eliminarUsuario(id);
-    this.httpClient.deleteUser(id);
+    this.httpClient.deleteUser(id).subscribe({
+      next: (response)=> {
+        alert("Usuario eliminado correctamente: " + response._id);
+      },
+      error: (error)=> {
+        console.log(error);
+      }
+    });
   }
 
   editarUsuario(id: number) {
