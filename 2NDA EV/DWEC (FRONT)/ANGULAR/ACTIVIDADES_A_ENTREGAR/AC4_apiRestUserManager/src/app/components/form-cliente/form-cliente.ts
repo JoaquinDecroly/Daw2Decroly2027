@@ -3,6 +3,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { UserManager } from '../../services/user-manager';
 import { IUsuario } from '../../interfaces/iusuario.interfaces';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, FormControl } from '@angular/forms';
+import { HttpService } from '../../services/http-service';
 
 
 @Component({
@@ -17,6 +18,8 @@ export class FormCliente {
   private userManager = inject(UserManager);
   
   private router = inject(Router);
+
+  private httpClient = inject(HttpService);
   /////////////////////
 
   usuarioEditar: IUsuario | null = null;
@@ -78,6 +81,8 @@ export class FormCliente {
       };
 
       this.userManager.agregarUsuario(usuarioActualizado);
+      this.httpClient.updateUser(usuarioActualizado);
+    
     } else {
       const ultimoId = this.userManager.usuarios.reduce(
         (maximo, usuario) => Math.max(maximo, usuario.id),
@@ -96,6 +101,7 @@ export class FormCliente {
       };
 
       this.userManager.agregarUsuario(nuevoUsuario);
+      this.httpClient.addUser(nuevoUsuario);
     }
 
     this.router.navigate(['/usuarios']);

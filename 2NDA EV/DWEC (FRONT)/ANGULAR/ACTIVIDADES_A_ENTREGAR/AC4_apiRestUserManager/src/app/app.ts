@@ -31,9 +31,13 @@ export class App {
             this.httpClient.addUsersArray(usuarios);
           });
     }else{
-      this.users.fetch().then((usuarios)=> {
-      this.userManager.cargarUsuarios(usuarios);
-    });
+      this.httpClient.fetchUsersBack().subscribe({
+        next: (val)=> {
+          val.map((user) => {
+            this.userManager.cargarUsuarios(val)
+          })
+        }
+      })
     }
     
   }
