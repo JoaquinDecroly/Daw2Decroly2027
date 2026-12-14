@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { UserManager } from '../../services/user-manager';
 import { Router, RouterLink } from '@angular/router';
 import { UserCard } from '../../components/user-card/user-card';
+import { FetchService } from '../../services/fetch-service';
 
 @Component({
   imports: [UserCard, RouterLink],
@@ -11,6 +12,8 @@ import { UserCard } from '../../components/user-card/user-card';
 })
 export class ListaUsuarios {
   userManager = inject(UserManager);
+
+  private users = inject(FetchService);
 
   private router = inject(Router);
 
@@ -43,4 +46,6 @@ export class ListaUsuarios {
   verDetalle(id: number){
     this.router.navigate(['/usuarios/detalle', id]);
   }
+
+  
 }
