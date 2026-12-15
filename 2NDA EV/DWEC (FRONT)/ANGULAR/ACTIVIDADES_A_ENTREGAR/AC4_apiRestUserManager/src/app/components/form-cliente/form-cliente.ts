@@ -81,7 +81,14 @@ export class FormCliente {
       };
 
       this.userManager.agregarUsuario(usuarioActualizado);
-      this.httpClient.updateUser(usuarioActualizado);
+      this.httpClient.updateUser(usuarioActualizado).subscribe({
+      next: (response)=> {
+        alert("Usuario actualizado correctamente: " + response._id);
+      },
+      error: (error)=> {
+        console.log(error);
+      }
+    });;
     
     } else {
       const ultimoId = this.userManager.usuarios.reduce(
@@ -101,7 +108,14 @@ export class FormCliente {
       };
 
       this.userManager.agregarUsuario(nuevoUsuario);
-      this.httpClient.addUser(nuevoUsuario);
+      this.httpClient.addUser(nuevoUsuario).subscribe({
+      next: (response)=> {
+        alert("Usuario añadido correctamente: " + response._id);
+      },
+      error: (error)=> {
+        console.log(error);
+      }
+    });;
     }
 
     this.router.navigate(['/usuarios']);

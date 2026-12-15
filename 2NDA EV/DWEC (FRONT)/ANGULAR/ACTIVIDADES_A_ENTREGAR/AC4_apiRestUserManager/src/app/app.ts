@@ -22,23 +22,18 @@ export class App {
   private httpClient = inject(HttpService);
 
   ngOnInit(): void {
-    //Called after the constructor, initializing input properties, and the first call to ngOnChanges.
-    //Add 'implements OnInit' to the class.
-    // this.users.fetchUsers() = this.userManager.usuarios;
-    if(this.httpClient.fetchUsersBack() == null){
-            this.users.fetch().then((usuarios)=> {
+    this.httpClient.fetchUsersBack().subscribe({
+      next: (response) => {
+        // if(this.userManager.usuarios.length === 0) return;
+        if(response.length === 0){
+          this.users.fetch().then((usuarios) => {
             this.userManager.cargarUsuarios(usuarios);
             this.httpClient.addUsersArray(usuarios);
-          });
-    }else{
-      this.httpClient.fetchUsersBack().subscribe({
-        next: (val)=> {
-          val.map((user) => {
-            this.userManager.cargarUsuarios(val)
           })
+        }else{
+          console.log("Se accedió a la base de datos de api/usuarios")
         }
-      })
-    }
-    
+      }
+    });
   }
 }

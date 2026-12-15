@@ -17,7 +17,7 @@ export class HttpService {
     }
 
     addUsersArray(users:IUsuario[]){
-        return this.httpClient.post<IUsuario[]>(this.urlInterna, users);
+        return this.httpClient.post<IUsuario[]>(this.urlInterna + "/list", users);
     }
 
     addUser(user:IUsuario){

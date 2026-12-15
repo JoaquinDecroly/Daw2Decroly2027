@@ -11,7 +11,7 @@ import { HttpService } from '../../services/http-service';
   templateUrl: './lista-usuarios.html',
 })
 export class ListaUsuarios {
-  userManager = inject(UserManager);
+  private userManager = inject(UserManager);
 
   private users = inject(HttpService);
 
