@@ -5,5 +5,5 @@ export interface IUsuarioTodo {
     tamano:number;
     totalElementos:number;
     totalPaginas:number;
-    contenido:Omit<IUsuario, '_id' | 'favorito'>[];
+    contenido:Omit<IUsuario, 'favorito'>[];
 }

@@ -12,36 +12,36 @@ export class HttpService {
 
 //-----------------------------------------
     fetchUsersBack(){
-        return this.httpClient.get<IUsuarioTodo>(this.urlInterna).pipe(
+        return this.httpClient.get<IUsuarioTodo>(this.urlInterna, {
+            params: { pagina: 0, tamano: 10 }
+        }).pipe(
             // pipe encadena transformaciones RxJS; map extrae los usuarios y añade los campos locales.
             map(respuesta => respuesta.contenido.map(usuario => ({
                 ...usuario,
-                _id: crypto.randomUUID(),
                 favorito: false
             })))
         );
     }
 
     fetchUser(id:number){
-        return this.httpClient.get<Omit<IUsuario, '_id' | 'favorito'>>(this.urlInterna + "/" + id).pipe(
+        return this.httpClient.get<Omit<IUsuario, 'favorito'>>(this.urlInterna + "/" + id).pipe(
             map(usuario => ({
                 ...usuario,
-                _id: crypto.randomUUID(),
                 favorito: false
             }))
         );
     }
 
-    //Se omiten _id (generado en Angular), id (generado por el backend) y favorito (dato local).
+    // _id e id los genera o conserva el backend; favorito es un dato local.
     addUsers(datos: Omit<IUsuario, '_id' | 'id' | 'favorito'>){
-        return this.httpClient.post<Omit<IUsuario, '_id' | 'favorito'>>(this.urlInterna, datos);
+        return this.httpClient.post<Omit<IUsuario, 'favorito'>>(this.urlInterna, datos);
     }
 
-    updateUser(id:number){
-        return this.httpClient.put<IUsuario>(this.urlInterna + "/" + id, id);
+    updateUser(id:number, datos: Omit<IUsuario, '_id' | 'id' | 'favorito'>){
+        return this.httpClient.put<Omit<IUsuario, 'favorito'>>(this.urlInterna + "/" + id, datos);
     }
 
     deleteUser(id:number){
-        return this.httpClient.delete<IUsuario>(this.urlInterna + "/" + id)
+        return this.httpClient.delete<void>(this.urlInterna + "/" + id)
     }
 }
