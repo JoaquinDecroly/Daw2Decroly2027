@@ -37,6 +37,7 @@ export class ListaUsuarios {
 
   eliminarUsuario(id: number) {
     this.userManager.eliminarUsuario(id);
+    this.users.deleteUser(id);
   }
 
   editarUsuario(id: number) {

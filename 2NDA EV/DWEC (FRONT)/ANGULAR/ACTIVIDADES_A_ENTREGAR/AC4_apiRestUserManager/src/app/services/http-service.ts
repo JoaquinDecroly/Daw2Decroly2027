@@ -1,35 +1,47 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { IUsuario } from '../interfaces/iusuario.interfaces';
+import { IUsuarioTodo } from '../interfaces/iusuario-todo.interfaces';
+import { map } from 'rxjs';
 
 @Service()
 export class HttpService {
     private httpClient = inject(HttpClient);
     
-    private urlExterna:string = "https://peticiones.online/api/users";
     private urlInterna:string = "http://localhost:8080/api/usuarios"
 
-    fetchUsersAPIExterna() {
-        return this.httpClient.get<IUsuario[]>(this.urlExterna);
-    }
 //-----------------------------------------
     fetchUsersBack(){
-        return this.httpClient.get<IUsuario[]>(this.urlInterna);
+        return this.httpClient.get<IUsuarioTodo>(this.urlInterna).pipe(
+            // pipe encadena transformaciones RxJS; map extrae los usuarios y añade los campos locales.
+            map(respuesta => respuesta.contenido.map(usuario => ({
+                ...usuario,
+                _id: crypto.randomUUID(),
+                favorito: false
+            })))
+        );
     }
 
     fetchUser(id:number){
-        return this.httpClient.get<IUsuario>(this.urlExterna + "/" + id)
+        return this.httpClient.get<Omit<IUsuario, '_id' | 'favorito'>>(this.urlInterna + "/" + id).pipe(
+            map(usuario => ({
+                ...usuario,
+                _id: crypto.randomUUID(),
+                favorito: false
+            }))
+        );
     }
 
-    addUsers(user:IUsuario){
-        return this.httpClient.post<IUsuario>(this.urlExterna, user);
+    //Se omiten _id (generado en Angular), id (generado por el backend) y favorito (dato local).
+    addUsers(datos: Omit<IUsuario, '_id' | 'id' | 'favorito'>){
+        return this.httpClient.post<Omit<IUsuario, '_id' | 'favorito'>>(this.urlInterna, datos);
     }
 
-    updateUser(user:IUsuario){
-        return this.httpClient.put<IUsuario>(this.urlExterna + "/" + user._id, user);
+    updateUser(id:number){
+        return this.httpClient.put<IUsuario>(this.urlInterna + "/" + id, id);
     }
 
-    deleteUser(user:IUsuario){
-        return this.httpClient.delete<IUsuario>(this.urlExterna + "/" + user._id)
+    deleteUser(id:number){
+        return this.httpClient.delete<IUsuario>(this.urlInterna + "/" + id)
     }
 }

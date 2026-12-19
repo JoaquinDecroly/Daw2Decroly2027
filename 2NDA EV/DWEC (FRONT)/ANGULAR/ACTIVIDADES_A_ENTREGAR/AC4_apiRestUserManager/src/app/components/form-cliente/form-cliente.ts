@@ -31,11 +31,11 @@ export class FormCliente {
   ///////////////////
   _id: number = 0;
   
-  first_name:string = "";
-  last_name:string = "";
+  nombre:string = "";
+  apellido:string = "";
   username:string = "";
   email:string = "";
-  image:string = "";
+  imagen:string = "";
   password:string = "";
 
   favorito:boolean = false;
@@ -45,12 +45,12 @@ export class FormCliente {
 
   constructor(private formBuilder: FormBuilder){
     this.formulario = this.formBuilder.group({
-      first_name: ['', [Validators.required, Validators.minLength(2)]],
-      last_name: ['', [Validators.required, Validators.minLength(2)]],
+      nombre: ['', [Validators.required, Validators.minLength(2)]],
+      apellido: ['', [Validators.required, Validators.minLength(2)]],
       username: ['', [Validators.required, Validators.minLength(2)]],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.pattern("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[$@$!%*?&])[A-Za-z\d$@$!%*?&]{8,15}/")]],
-      image: ['', [Validators.required, Validators.pattern(/^https?:\/\/.+/)]]
+      imagen: ['', [Validators.required, Validators.pattern(/^https?:\/\/.+/)]]
     });
     
   }
@@ -68,11 +68,11 @@ export class FormCliente {
       const usuarioActualizado: IUsuario = {
         _id: this.usuarioEditar._id,
         id: this.usuarioEditar.id,
-        first_name: datosFormulario.first_name,
-        last_name: datosFormulario.last_name,
+        nombre: datosFormulario.nombre,
+        apellido: datosFormulario.apellido,
         username: datosFormulario.username,
         email: datosFormulario.email,
-        image: datosFormulario.image,
+        imagen: datosFormulario.imagen,
         password: datosFormulario.password,
         favorito: this.usuarioEditar.favorito
       };
@@ -86,11 +86,11 @@ export class FormCliente {
       const nuevoUsuario: IUsuario = {
         _id: crypto.randomUUID(),
         id: ultimoId + 1,
-        first_name: datosFormulario.first_name,
-        last_name: datosFormulario.last_name,
+        nombre: datosFormulario.nombre,
+        apellido: datosFormulario.apellido,
         username: datosFormulario.username,
         email: datosFormulario.email,
-        image: datosFormulario.image,
+        imagen: datosFormulario.imagen,
         password: datosFormulario.password,
         favorito: false
       };
@@ -115,11 +115,11 @@ export class FormCliente {
       this.usuarioEditar = user;
 
       this.formulario = new FormGroup({
-        first_name: new FormControl(user.first_name),
-        last_name: new FormControl(user.last_name),
+        nombre: new FormControl(user.nombre),
+        apellido: new FormControl(user.apellido),
         username: new FormControl(user.username),
         email: new FormControl(user.email),
-        image: new FormControl(user.image),
+        imagen: new FormControl(user.imagen),
         password: new FormControl(user.password)
       });
     }
