@@ -67,6 +67,10 @@ export class FormCliente {
       return;
     }
 
+    if (this.modoEdicion && !this.usuarioEditar) {
+      return;
+    }
+
     const datosFormulario = this.formulario.getRawValue();
     this.errorGuardado.set(null);
     this.guardando.set(true);
@@ -112,22 +116,29 @@ export class FormCliente {
       return;
     }
 
-    const user = this.userManager.usuarios.find(
-      (u) => u.id === this.usuarioSeleccionado
-    );
+    this.modoEdicion = true;
+    this.errorGuardado.set(null);
+    this.guardando.set(true);
 
-    if (user) {
-      this.modoEdicion = true;
-      this.usuarioEditar = user;
-      this.formulario.patchValue({
-        nombre: user.nombre,
-        apellido: user.apellido,
-        username: user.username,
-        email: user.email,
-        imagen: user.imagen,
-        password: user.password
-      });
-    }
+    this.httpService.fetchUser(this.usuarioSeleccionado).subscribe({
+      next: user => {
+        this.guardando.set(false);
+        const usuarioLocal = this.userManager.obtenerUsuario(user.id);
+        this.usuarioEditar = {
+          ...user,
+          favorito: usuarioLocal?.favorito ?? false
+        };
+        this.formulario.patchValue({
+          nombre: user.nombre,
+          apellido: user.apellido,
+          username: user.username,
+          email: user.email,
+          imagen: user.imagen,
+          password: user.password
+        });
+      },
+      error: error => this.mostrarErrorGuardar(error)
+    });
   }
 
 
