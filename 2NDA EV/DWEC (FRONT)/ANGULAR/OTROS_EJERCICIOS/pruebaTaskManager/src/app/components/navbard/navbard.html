@@ -1,0 +1,30 @@
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-primary border-2">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" routerLink="/inicio">
+      <i class="bi bi-check2-square text-primary"></i>
+      TASK<span class="text-primary">MANAGER</span>
+    </a>
+
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse" data-bs-target="#navbarTasks">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarTasks">
+      <ul class="navbar-nav ms-auto gap-lg-3">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/inicio">Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/tareas">Mis tareas</a>
+        </li>
+        <li class="nav-item">
+          <a class="btn btn-primary" routerLink="/tareas/crear">
+            <i class="bi bi-plus-lg"></i> Nueva tarea
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
