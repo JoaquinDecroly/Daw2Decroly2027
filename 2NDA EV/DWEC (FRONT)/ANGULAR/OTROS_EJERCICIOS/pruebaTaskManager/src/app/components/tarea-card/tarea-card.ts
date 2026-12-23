@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ITarea } from '../../interfaces/itarea.interfaces';
 
 @Component({
   imports: [],
@@ -6,4 +7,12 @@ import { Component } from '@angular/core';
   styleUrl: './tarea-card.css',
   templateUrl: './tarea-card.html',
 })
-export class TareaCard {}
+export class TareaCard {
+  @Input() tarea !: ITarea;
+
+  @Output() editar = new EventEmitter<number>();
+
+  @Output() eliminar = new EventEmitter<number>();
+
+  @Output() verDetalle = new EventEmitter<number>();
+}

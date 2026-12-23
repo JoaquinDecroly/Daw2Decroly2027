@@ -37,6 +37,17 @@
   <div class="row g-3">
 
     <!-- Aquí aparecerán las tarjetas -->
+    @for(tarea of tareas; track tarea.id){
+      <div class="col col-md-6 col-lg-4">
+        <app-tarea-card
+          [tarea]="tarea"
+          (editar)="editarTarea($event)"
+          (eliminar)="eliminarTarea($event)"
+          (verDetalle)="verDetalle($event)"        
+        />
+      
+      </div>
+    }
 
   </div>
 
