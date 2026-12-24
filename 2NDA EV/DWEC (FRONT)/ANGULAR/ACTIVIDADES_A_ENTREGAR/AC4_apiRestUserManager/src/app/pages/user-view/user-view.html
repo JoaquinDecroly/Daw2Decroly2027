@@ -13,8 +13,8 @@
           <div class="user-photo-wrapper">
 
             <img
-              [src]="usuario.image || 'https://placehold.co/300x300/2563eb/ffffff?text=USER'"
-              [alt]="'Foto de ' + usuario.first_name"
+              [src]="usuario.imagen || 'https://placehold.co/300x300/2563eb/ffffff?text=USER'"
+              [alt]="'Foto de ' + usuario.nombre"
               class="user-photo"
             >
 
@@ -51,11 +51,11 @@
           </div>
 
           <h2 class="user-name">
-            {{ usuario.first_name }}
+            {{ usuario.nombre }}
           </h2>
 
           <h5 class="user-surname">
-            {{ usuario.last_name }}
+            {{ usuario.apellido }}
           </h5>
 
           <div class="user-details">

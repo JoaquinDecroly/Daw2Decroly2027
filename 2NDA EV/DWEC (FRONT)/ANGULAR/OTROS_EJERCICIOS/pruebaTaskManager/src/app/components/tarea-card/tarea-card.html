@@ -1,0 +1,57 @@
+
+<div class="card shadow-sm h-100">
+  <div class="card-body">
+
+    <!-- Categoría y prioridad -->
+    <div class="d-flex justify-content-between mb-3">
+      <span class="badge bg-primary">Desarrollo</span>
+      <span class="badge bg-warning text-dark">Alta</span>
+    </div>
+
+    <!-- Información de la tarea -->
+    <h5 class="card-title fw-bold">
+      Diseñar página principal
+    </h5>
+
+    <p class="card-text text-muted">
+      Crear la estructura visual de la página principal de la aplicación.
+    </p>
+
+    <!-- Fecha -->
+    <p class="small text-muted">
+      <i class="bi bi-calendar"></i> 23/12/2026
+    </p>
+
+    <!-- Estado y botones -->
+    <div class="d-flex justify-content-between align-items-center mt-3">
+
+      <span class="badge bg-secondary">Pendiente</span>
+
+      <div class="d-flex gap-2">
+
+        <!-- Ver tarea -->
+        <button class="btn btn-outline-primary btn-sm"
+          (click)="verDetalle.emit(tarea.id)">
+          <i class="bi bi-eye"></i>
+          Ver
+        </button>
+
+        <!-- Editar tarea -->
+        <button class="btn btn-outline-warning btn-sm"
+          (click)="editar.emit(tarea.id)">
+          <i class="bi bi-pencil"></i>
+          Editar
+        </button>
+
+        <!-- Eliminar tarea -->
+        <button class="btn btn-outline-danger btn-sm"
+          (click)="eliminar.emit(tarea.id)">
+          <i class="bi bi-trash"></i>
+          Eliminar
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+</div>

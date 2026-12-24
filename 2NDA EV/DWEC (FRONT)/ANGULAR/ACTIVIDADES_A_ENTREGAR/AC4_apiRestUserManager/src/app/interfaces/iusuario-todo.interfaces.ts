@@ -1,9 +1,9 @@
 import { IUsuario } from "./iusuario.interfaces";
 
 export interface IUsuarioTodo {
-    page:number;
-    per_page:number;
-    total:number;
-    total_pages:number;
-    results:Omit<IUsuario, 'favorito'>[];
+    pagina:number;
+    tamano:number;
+    totalElementos:number;
+    totalPaginas:number;
+    contenido:Omit<IUsuario, 'favorito'>[];
 }

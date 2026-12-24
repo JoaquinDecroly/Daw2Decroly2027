@@ -1,0 +1,59 @@
+
+<div class="container py-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold">Mis tareas</h2>
+      <p class="text-muted">Gestiona todas tus actividades.</p>
+    </div>
+
+    <a routerLink="/tareas/crear" class="btn btn-primary">
+      <i class="bi bi-plus-lg"></i> Nueva tarea
+    </a>
+  </div>
+
+  @if (errorEliminar(); as error) {
+    <div class="alert alert-danger" role="alert">{{ error }}</div>
+  }
+
+  <div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+      <select class="form-select">
+        <option>Todos los estados</option>
+        <option>Pendiente</option>
+        <option>En progreso</option>
+        <option>Completada</option>
+      </select>
+    </div>
+
+    <div class="col-md-4">
+      <select class="form-select">
+        <option>Todas las prioridades</option>
+        <option>Baja</option>
+        <option>Media</option>
+        <option>Alta</option>
+      </select>
+    </div>
+
+  </div>
+
+  <div class="row g-3">
+
+    <!-- Aquí aparecerán las tarjetas -->
+    @for(tarea of obtenerTareas(); track tarea.id){
+      <div class="col col-md-6 col-lg-4">
+        <app-tarea-card
+          [tarea]="tarea"
+          (editar)="editarTarea($event)"
+          (eliminar)="eliminarTarea($event)"
+          (verDetalle)="verDetalle($event)"        
+        />
+      
+      </div>
+    }
+
+  </div>
+
+</div>
+

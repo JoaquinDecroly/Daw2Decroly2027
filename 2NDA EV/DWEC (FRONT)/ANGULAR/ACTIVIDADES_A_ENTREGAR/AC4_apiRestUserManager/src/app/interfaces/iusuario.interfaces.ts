@@ -1,11 +1,11 @@
 export interface IUsuario {
     _id:string;
     id:number;
-    first_name:string;
-    last_name:string;
+    nombre:string;
+    apellido:string;
     username:string;
     email:string;
-    image:string;
+    imagen:string;
     password:string;
 
     favorito:boolean;

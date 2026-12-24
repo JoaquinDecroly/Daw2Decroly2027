@@ -1,8 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { UserManager } from '../../services/user-manager';
 import { IUsuario } from '../../interfaces/iusuario.interfaces';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, FormControl } from '@angular/forms';
+import { HttpErrorResponse } from '@angular/common/http';
+import { HttpService } from '../../services/http-service';
 
 
 @Component({
@@ -17,6 +19,7 @@ export class FormCliente {
   private userManager = inject(UserManager);
   
   private router = inject(Router);
+  private httpService = inject(HttpService);
   /////////////////////
 
   usuarioEditar: IUsuario | null = null;
@@ -31,26 +34,28 @@ export class FormCliente {
   ///////////////////
   _id: number = 0;
   
-  first_name:string = "";
-  last_name:string = "";
+  nombre:string = "";
+  apellido:string = "";
   username:string = "";
   email:string = "";
-  image:string = "";
+  imagen:string = "";
   password:string = "";
 
   favorito:boolean = false;
   ///////////////////
 
   formulario: FormGroup;
+  guardando = signal(false);
+  errorGuardado = signal<string | null>(null);
 
   constructor(private formBuilder: FormBuilder){
     this.formulario = this.formBuilder.group({
-      first_name: ['', [Validators.required, Validators.minLength(2)]],
-      last_name: ['', [Validators.required, Validators.minLength(2)]],
-      username: ['', [Validators.required, Validators.minLength(2)]],
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.pattern("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[$@$!%*?&])[A-Za-z\d$@$!%*?&]{8,15}/")]],
-      image: ['', [Validators.required, Validators.pattern(/^https?:\/\/.+/)]]
+      nombre: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100), Validators.pattern(/^[\p{L}\p{M}][\p{L}\p{M} '-]*$/u)]],
+      apellido: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100), Validators.pattern(/^[\p{L}\p{M}][\p{L}\p{M} '-]*$/u)]],
+      username: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50), Validators.pattern(/^[a-zA-Z0-9_]+$/)]],
+      email: ['', [Validators.required, Validators.email, Validators.maxLength(150)]],
+      password: ['', [Validators.required, Validators.minLength(8)]],
+      imagen: ['', [Validators.required, Validators.maxLength(500), Validators.pattern(/^https:\/\/.+/)]]
     });
     
   }
@@ -62,43 +67,48 @@ export class FormCliente {
       return;
     }
 
-    const datosFormulario = this.formulario.getRawValue();
-
-    if (this.modoEdicion && this.usuarioEditar) {
-      const usuarioActualizado: IUsuario = {
-        _id: this.usuarioEditar._id,
-        id: this.usuarioEditar.id,
-        first_name: datosFormulario.first_name,
-        last_name: datosFormulario.last_name,
-        username: datosFormulario.username,
-        email: datosFormulario.email,
-        image: datosFormulario.image,
-        password: datosFormulario.password,
-        favorito: this.usuarioEditar.favorito
-      };
-
-      this.userManager.agregarUsuario(usuarioActualizado);
-    } else {
-      const ultimoId = this.userManager.usuarios.reduce(
-        (maximo, usuario) => Math.max(maximo, usuario.id),
-        0
-      );
-      const nuevoUsuario: IUsuario = {
-        _id: crypto.randomUUID(),
-        id: ultimoId + 1,
-        first_name: datosFormulario.first_name,
-        last_name: datosFormulario.last_name,
-        username: datosFormulario.username,
-        email: datosFormulario.email,
-        image: datosFormulario.image,
-        password: datosFormulario.password,
-        favorito: false
-      };
-
-      this.userManager.agregarUsuario(nuevoUsuario);
+    if (this.modoEdicion && !this.usuarioEditar) {
+      return;
     }
 
-    this.router.navigate(['/usuarios']);
+    const datosFormulario = this.formulario.getRawValue();
+    this.errorGuardado.set(null);
+    this.guardando.set(true);
+
+    if (this.modoEdicion && this.usuarioEditar) {
+      const usuarioOriginal = this.usuarioEditar;
+      this.httpService.updateUser(usuarioOriginal.id, datosFormulario).subscribe({
+        next: usuario => {
+          this.guardando.set(false);
+          this.userManager.actualizarUsuario({
+            ...usuario,
+            favorito: usuarioOriginal.favorito
+          });
+          this.router.navigate(['/usuarios']);
+        },
+        error: error => this.mostrarErrorGuardar(error)
+      });
+      return;
+    }
+
+    this.httpService.addUsers(datosFormulario).subscribe({
+      next: usuario => {
+        this.guardando.set(false);
+        this.userManager.agregarUsuario({
+          ...usuario,
+          favorito: false
+        });
+        this.router.navigate(['/usuarios']);
+      },
+      error: error => this.mostrarErrorGuardar(error)
+    });
+  }
+
+  private mostrarErrorGuardar(error: HttpErrorResponse) {
+    this.guardando.set(false);
+    this.errorGuardado.set(
+      error.error?.detail ?? error.error?.message ?? error.message
+    );
   }
 
   editarUsuario() {
@@ -106,23 +116,29 @@ export class FormCliente {
       return;
     }
 
-    const user = this.userManager.usuarios.find(
-      (u) => u.id === this.usuarioSeleccionado
-    );
+    this.modoEdicion = true;
+    this.errorGuardado.set(null);
+    this.guardando.set(true);
 
-    if (user) {
-      this.modoEdicion = true;
-      this.usuarioEditar = user;
-
-      this.formulario = new FormGroup({
-        first_name: new FormControl(user.first_name),
-        last_name: new FormControl(user.last_name),
-        username: new FormControl(user.username),
-        email: new FormControl(user.email),
-        image: new FormControl(user.image),
-        password: new FormControl(user.password)
-      });
-    }
+    this.httpService.fetchUser(this.usuarioSeleccionado).subscribe({
+      next: user => {
+        this.guardando.set(false);
+        const usuarioLocal = this.userManager.obtenerUsuario(user.id);
+        this.usuarioEditar = {
+          ...user,
+          favorito: usuarioLocal?.favorito ?? false
+        };
+        this.formulario.patchValue({
+          nombre: user.nombre,
+          apellido: user.apellido,
+          username: user.username,
+          email: user.email,
+          imagen: user.imagen,
+          password: user.password
+        });
+      },
+      error: error => this.mostrarErrorGuardar(error)
+    });
   }
 
 
