@@ -1,80 +1,179 @@
-
 <div class="container py-4">
-
   <div class="row justify-content-center">
     <div class="col-lg-7">
-
       <div class="card shadow-sm">
         <div class="card-body p-4">
 
-          <h2 class="fw-bold mb-4">Nueva tarea</h2>
+          <h2 class="fw-bold mb-4">
+            {{ editando ? 'Editar tarea' : 'Nueva tarea' }}
+          </h2>
 
-          <form>
+          @if (errorGuardado()) {
+            <div class="alert alert-danger" role="alert">
+              {{ errorGuardado() }}
+            </div>
+          }
 
+          <form [formGroup]="formulario" (ngSubmit)="guardarTask()">
+
+            <!-- TÍTULO -->
             <div class="mb-3">
               <label class="form-label">Título</label>
-              <input type="text" class="form-control"
-                placeholder="Nombre de la tarea">
+              <input
+                type="text"
+                class="form-control"
+                [class.is-invalid]="formulario.get('titulo')?.invalid && formulario.get('titulo')?.touched"
+                placeholder="Nombre de la tarea"
+                formControlName="titulo">
+
+              @if (formulario.get('titulo')?.touched && formulario.get('titulo')?.errors) {
+                <div class="invalid-feedback">
+                  @if (formulario.get('titulo')?.hasError('required')) {
+                    El título es obligatorio.
+                  } @else if (formulario.get('titulo')?.hasError('minlength')) {
+                    El título debe tener al menos 5 caracteres.
+                  } @else if (formulario.get('titulo')?.hasError('maxlength')) {
+                    El título no puede superar los 50 caracteres.
+                  } @else if (formulario.get('titulo')?.hasError('pattern')) {
+                    El título contiene caracteres no permitidos.
+                  }
+                </div>
+              }
             </div>
 
+            <!-- DESCRIPCIÓN -->
             <div class="mb-3">
               <label class="form-label">Descripción</label>
-              <textarea class="form-control" rows="4"
-                placeholder="Describe la tarea..."></textarea>
+              <textarea
+                class="form-control"
+                rows="4"
+                [class.is-invalid]="formulario.get('descripcion')?.invalid && formulario.get('descripcion')?.touched"
+                placeholder="Describe la tarea..."
+                formControlName="descripcion">
+              </textarea>
+
+              @if (formulario.get('descripcion')?.touched && formulario.get('descripcion')?.errors) {
+                <div class="invalid-feedback">
+                  @if (formulario.get('descripcion')?.hasError('required')) {
+                    La descripción es obligatoria.
+                  } @else if (formulario.get('descripcion')?.hasError('minlength')) {
+                    Debe tener al menos 10 caracteres.
+                  } @else if (formulario.get('descripcion')?.hasError('maxlength')) {
+                    No puede superar los 100 caracteres.
+                  }
+                </div>
+              }
             </div>
 
+            <!-- CATEGORÍA -->
             <div class="mb-3">
               <label class="form-label">Categoría</label>
-              <select class="form-select">
+              <select
+                class="form-select"
+                [class.is-invalid]="formulario.get('categoria')?.invalid && formulario.get('categoria')?.touched"
+                formControlName="categoria">
+
                 <option value="">Selecciona una categoría</option>
-                <option>Estudios</option>
-                <option>Trabajo</option>
-                <option>Personal</option>
-                <option>Desarrollo</option>
+                <option value="Estudios">Estudios</option>
+                <option value="Trabajo">Trabajo</option>
+                <option value="Personal">Personal</option>
+                <option value="Desarrollo">Desarrollo</option>
               </select>
+
+              @if (formulario.get('categoria')?.touched && formulario.get('categoria')?.hasError('required')) {
+                <div class="invalid-feedback">
+                  Selecciona una categoría.
+                </div>
+              }
             </div>
 
+            <!-- PRIORIDAD Y ESTADO -->
             <div class="row">
               <div class="col-md-6 mb-3">
                 <label class="form-label">Prioridad</label>
-                <select class="form-select">
-                  <option>Baja</option>
-                  <option>Media</option>
-                  <option>Alta</option>
+                <select
+                  class="form-select"
+                  [class.is-invalid]="formulario.get('prioridad')?.invalid && formulario.get('prioridad')?.touched"
+                  formControlName="prioridad">
+
+                  <option value="">Selecciona prioridad</option>
+                  <option value="Baja">Baja</option>
+                  <option value="Media">Media</option>
+                  <option value="Alta">Alta</option>
                 </select>
+
+                @if (formulario.get('prioridad')?.touched && formulario.get('prioridad')?.hasError('required')) {
+                  <div class="invalid-feedback">
+                    Selecciona una prioridad.
+                  </div>
+                }
               </div>
 
               <div class="col-md-6 mb-3">
                 <label class="form-label">Estado</label>
-                <select class="form-select">
-                  <option>Pendiente</option>
-                  <option>En progreso</option>
-                  <option>Completada</option>
+                <select
+                  class="form-select"
+                  [class.is-invalid]="formulario.get('estado')?.invalid && formulario.get('estado')?.touched"
+                  formControlName="estado">
+
+                  <option value="">Selecciona estado</option>
+                  <option value="Pendiente">Pendiente</option>
+                  <option value="En progreso">En progreso</option>
+                  <option value="Completada">Completada</option>
                 </select>
+
+                @if (formulario.get('estado')?.touched && formulario.get('estado')?.hasError('required')) {
+                  <div class="invalid-feedback">
+                    Selecciona un estado.
+                  </div>
+                }
               </div>
             </div>
 
+            <!-- FECHA -->
             <div class="mb-4">
               <label class="form-label">Fecha límite</label>
-              <input type="date" class="form-control">
+              <input
+                type="date"
+                class="form-control"
+                [class.is-invalid]="formulario.get('fecha')?.invalid && formulario.get('fecha')?.touched"
+                formControlName="fecha">
+
+              @if (formulario.get('fecha')?.touched && formulario.get('fecha')?.hasError('required')) {
+                <div class="invalid-feedback">
+                  La fecha es obligatoria.
+                </div>
+              }
             </div>
 
+            <!-- BOTONES -->
             <div class="d-flex justify-content-between">
-              <button type="button" class="btn btn-outline-secondary">
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                routerLink="/tareas"
+                [disabled]="guardando()">
                 Cancelar
               </button>
 
-              <button type="submit" class="btn btn-primary">
-                Guardar tarea
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="guardando()">
+
+                @if (guardando()) {
+                  <span class="spinner-border spinner-border-sm me-2"></span>
+                  Guardando...
+                } @else {
+                  {{ editando ? 'Actualizar tarea' : 'Guardar tarea' }}
+                }
+
               </button>
             </div>
 
           </form>
-
         </div>
       </div>
-
     </div>
   </div>
 </div>
-

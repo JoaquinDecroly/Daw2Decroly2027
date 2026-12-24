@@ -12,6 +12,10 @@
     </a>
   </div>
 
+  @if (errorEliminar(); as error) {
+    <div class="alert alert-danger" role="alert">{{ error }}</div>
+  }
+
   <div class="row g-3 mb-4">
 
     <div class="col-md-4">
@@ -37,7 +41,7 @@
   <div class="row g-3">
 
     <!-- Aquí aparecerán las tarjetas -->
-    @for(tarea of tareas; track tarea.id){
+    @for(tarea of obtenerTareas(); track tarea.id){
       <div class="col col-md-6 col-lg-4">
         <app-tarea-card
           [tarea]="tarea"

@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { UrlCodec } from '@angular/common/upgrade';
 import { inject, Service } from '@angular/core';
 import { ITarea } from '../interfaces/itarea.interfaces';
+import { ITareaAPI } from '../interfaces/itarea-api.interfaces';
 
 @Service()
 export class TareaHttp {
@@ -9,11 +10,11 @@ export class TareaHttp {
     private url = "https://jsonplaceholder.typicode.com/todos";
 
     getAllTareas(){
-        return this.http.get<ITarea>(this.url);
+        return this.http.get<ITareaAPI[]>(this.url);
     }
 
     getTarea(id:number){
-       return this.http.get<ITarea>(this.url + "/" + id);
+       return this.http.get<ITareaAPI>(this.url + "/" + id);
     }    
 
     createTarea(tarea:ITarea){
@@ -24,11 +25,10 @@ export class TareaHttp {
         return this.http.delete<void>(this.url + "/" + id);
     }
 
-    updateTarea(tarea:ITarea){
-        return this.http.put<ITarea>(this.url + "/" + tarea.id, tarea);
+    updateTarea(id:number, tarea:ITarea){
+        return this.http.put<ITarea>(this.url + "/" + id, tarea);
     }
 
 
-    
     
     }

@@ -4,50 +4,55 @@ import { ITareaAPI } from '../interfaces/itarea-api.interfaces';
 
 @Service()
 export class TareaManager {
-    tareas!:ITarea[];
+    tareas:ITarea[] = [];
 
-    
-    fetch() {
-        return fetch("https://jsonplaceholder.typicode.com/todos")
-        .then((response) => {
-        console.log("Respuesta:", response);
-        return response.json();
-        })
-        .then((datos: ITareaAPI[]) => {
-        console.log("Datos originales de la API:", datos);
-
-        this.tareas = datos.map((tarea) => {
-            return {
-            id: tarea.id,
-            titulo: tarea.title,
-            descripcion: "Sin descripción",
-            categoria: "Personal",
-            prioridad: "Media",
-            estado: tarea.completed ? "Completada" : "Pendiente",
-            fecha: new Date().toISOString().split('T')[0]
-            };
-        });
-
-        console.log("Tareas transformadas:", this.tareas);
-        });
-    }
-
-    //FETCH API
-//---------------------------------------------------------------------    
-    //LOGICA TAREAS
-        //--------------CONTADORES--------------
+//--------------CONTADORES--------------
     readonly totalTareas = signal(this.tareas.length);
     readonly ultimasTareasAnadidas = signal(this.tareas.slice(-3).reverse());
 
+//    //FETCH API 
+//     fetch() {
+//         return fetch("https://jsonplaceholder.typicode.com/todos")
+//         .then((response) => {
+//         console.log("Respuesta:", response);
+//         return response.json();
+//         })
+//         .then((datos: ITareaAPI[]) => {
+//         console.log("Datos originales de la API:", datos);
+
+//         this.tareas = datos.map((tarea) => {
+//             return {
+//             id: tarea.id,
+//             titulo: tarea.title,
+//             descripcion: "Sin descripción",
+//             categoria: "Personal",
+//             prioridad: "Media",
+//             estado: tarea.completed ? "Completada" : "Pendiente",
+//             fecha: new Date().toISOString().split('T')[0]
+//             };
+//         });
+
+//         console.log("Tareas transformadas:", this.tareas);
+//         });
+//     }
+
+    
+//---------------------------------------------------------------------    
+    //LOGICA TAREAS
+        
     private actualizarContadores() {
         this.totalTareas.set(this.tareas.length);
         this.ultimasTareasAnadidas.set(this.tareas.slice(-3).reverse());
     }
     
-
+    //------CARGAR TAREAS (UTILIZADO EN APP.TS)-----
     cargarTareas(tareas: ITarea[]) {
         this.tareas = tareas;
         this.actualizarContadores();
+    }
+
+    obtenerTarea(id: number): ITarea | undefined {
+        return this.tareas.find((tarea) => tarea.id === id);
     }
 
     //-------AÑADIR TAREA-------
