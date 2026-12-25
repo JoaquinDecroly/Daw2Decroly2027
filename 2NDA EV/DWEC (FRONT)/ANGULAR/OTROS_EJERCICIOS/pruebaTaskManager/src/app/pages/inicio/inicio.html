@@ -46,4 +46,16 @@
 
   <!-- Aquí aparecerán las últimas tareas -->
 
+  @for (tarea of taskManager.ultimasTareasAnadidas(); track tarea.id) {
+      <div class="col col-md-6 col-lg-4">
+        <app-tarea-card
+          [tarea]="tarea"
+          (editar)="editarTarea($event)"
+          (eliminar)="eliminarTarea($event)"
+          (verDetalle)="verDetalle($event)"        
+        />
+      
+      </div>
+    }
+
 </div>

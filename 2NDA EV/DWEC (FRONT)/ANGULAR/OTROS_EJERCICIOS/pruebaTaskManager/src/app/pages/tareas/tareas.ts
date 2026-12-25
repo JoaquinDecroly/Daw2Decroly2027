@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { TareaCard } from '../../components/tarea-card/tarea-card';
 import { TareaManager } from '../../services/tarea-manager';
 import { TareaHttp } from '../../services/tarea-http';
+import { Alerta } from '../../services/tarea-alert';
 
 @Component({
   imports: [RouterLink, TareaCard],
@@ -15,6 +16,7 @@ export class Tareas {
 
   private tareaManager = inject(TareaManager);
   private tareasHttp = inject(TareaHttp);
+  private alert = inject(Alerta);
 
   private router = inject(Router);
 
@@ -30,14 +32,22 @@ export class Tareas {
 
   eliminarTarea(id: number) {
     this.errorEliminar.set(null);
-    this.tareasHttp.deleteTarea(id).subscribe({
-      next: () => this.tareaManager.removeTarea(id),
-      error: (error: HttpErrorResponse) => {
-        this.errorEliminar.set(
-          error.error?.detail ?? error.error?.message ?? error.message
-        );
+
+    this.alert.confirmar("¿Esta seguro de que desea borrar esta tarea? Dicha acción es irreversible")
+      .then((response)=> {
+        if(response.isConfirmed){
+          this.tareasHttp.deleteTarea(id).subscribe({
+            next: () => this.tareaManager.removeTarea(id),
+            error: (error: HttpErrorResponse) => {
+              this.errorEliminar.set(
+                error.error?.detail ?? error.error?.message ?? error.message
+              );
+            }
+        });
       }
     });
+
+    
   }
 
   editarTarea(id: number) {

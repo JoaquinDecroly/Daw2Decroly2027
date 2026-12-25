@@ -27,8 +27,10 @@
       <p><strong>Fecha límite:</strong> 23/12/2026</p>
 
       <div class="d-flex gap-2 mt-4">
-        <button class="btn btn-primary">Editar</button>
-        <button class="btn btn-outline-danger">Eliminar</button>
+        <button class="btn btn-primary"
+          (click)="editarTarea()">Editar</button>
+        <button class="btn btn-outline-danger"
+          (click)="borrarTarea()">Eliminar</button>
       </div>
 
     </div>
