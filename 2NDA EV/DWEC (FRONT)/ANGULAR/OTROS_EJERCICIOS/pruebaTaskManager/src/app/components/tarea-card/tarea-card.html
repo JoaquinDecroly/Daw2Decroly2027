@@ -4,28 +4,28 @@
 
     <!-- Categoría y prioridad -->
     <div class="d-flex justify-content-between mb-3">
-      <span class="badge bg-primary">Desarrollo</span>
-      <span class="badge bg-warning text-dark">Alta</span>
+      <span class="badge bg-primary">{{tarea.categoria}}</span>
+      <span class="badge bg-warning text-dark">{{tarea.prioridad}}</span>
     </div>
 
     <!-- Información de la tarea -->
     <h5 class="card-title fw-bold">
-      Diseñar página principal
+      {{tarea.titulo}}
     </h5>
 
     <p class="card-text text-muted">
-      Crear la estructura visual de la página principal de la aplicación.
+      {{tarea.descripcion}}
     </p>
 
     <!-- Fecha -->
     <p class="small text-muted">
-      <i class="bi bi-calendar"></i> 23/12/2026
+      <i class="bi bi-calendar"></i> {{tarea.fecha}}
     </p>
 
     <!-- Estado y botones -->
     <div class="d-flex justify-content-between align-items-center mt-3">
 
-      <span class="badge bg-secondary">Pendiente</span>
+      <span class="badge bg-secondary">{{tarea.estado}}</span>
 
       <div class="d-flex gap-2">
 

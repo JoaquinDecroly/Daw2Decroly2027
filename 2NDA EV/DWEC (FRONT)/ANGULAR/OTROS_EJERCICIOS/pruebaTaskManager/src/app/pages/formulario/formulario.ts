@@ -121,7 +121,7 @@ export class Formulario {
   }
 
   editarTarea() {
-    if (!Number.isInteger(this.tareaSeleccionada) || this.tareaSeleccionada <= 0) {
+    if (!this.tareaSeleccionada || this.tareaSeleccionada <= 0) {
       this.errorGuardado.set('El identificador de la tarea no es válido.');
       return;
     }

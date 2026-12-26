@@ -8,30 +8,36 @@
   <div class="card shadow-sm mt-3">
     <div class="card-body p-4">
 
-      <div class="d-flex justify-content-between mb-3">
-        <span class="badge bg-primary">Desarrollo</span>
-        <span class="badge bg-warning text-dark">Alta</span>
-      </div>
+      @if (cargando()) {
+        <p class="text-muted mb-0">Cargando tarea...</p>
+      } @else if (error(); as mensaje) {
+        <div class="alert alert-danger mb-0" role="alert">{{ mensaje }}</div>
+      } @else if (tarea; as tarea) {
+        <div class="d-flex justify-content-between mb-3">
+          <span class="badge bg-primary">{{tarea.categoria}}</span>
+          <span class="badge bg-warning text-dark">{{tarea.prioridad}}</span>
+        </div>
 
-      <h2 class="fw-bold">Diseñar página principal</h2>
+        <h2 class="fw-bold">{{tarea.titulo}}</h2>
 
-      <p class="text-muted mt-3">
-        Crear la estructura visual de la página principal de la aplicación.
-      </p>
+        <p class="text-muted mt-3">
+          {{tarea.descripcion}}
+        </p>
 
-      <hr>
+        <hr>
 
-      <p><strong>Categoría:</strong> Desarrollo</p>
-      <p><strong>Prioridad:</strong> Alta</p>
-      <p><strong>Estado:</strong> Pendiente</p>
-      <p><strong>Fecha límite:</strong> 23/12/2026</p>
+        <p><strong>Categoría:</strong> {{tarea.categoria}}</p>
+        <p><strong>Prioridad:</strong> {{tarea.prioridad}}</p>
+        <p><strong>Estado:</strong> {{tarea.estado}}</p>
+        <p><strong>Fecha límite:</strong> {{tarea.fecha}}</p>
 
-      <div class="d-flex gap-2 mt-4">
-        <button class="btn btn-primary"
-          (click)="editarTarea()">Editar</button>
-        <button class="btn btn-outline-danger"
-          (click)="borrarTarea()">Eliminar</button>
-      </div>
+        <div class="d-flex gap-2 mt-4">
+          <button class="btn btn-primary"
+            (click)="editarTarea()">Editar</button>
+          <button class="btn btn-outline-danger"
+            (click)="borrarTarea()">Eliminar</button>
+        </div>
+      }
 
     </div>
   </div>

@@ -70,15 +70,18 @@ export class TareaManager {
     }
 
     //-------ELIMINAR TAREA--------
-    removeTarea(id:number){
+    removeTarea(id:number):boolean{
         const index = this.tareas.findIndex((t)=> 
         t.id === id);
 
         if(index !== (-1)){ //existe
             this.tareas.splice(index, 1);
+            this.actualizarContadores();
+            return true;
         }
 
-        this.actualizarContadores();
+        return false;
+    
     }
 
     //-----ACTUALIZAR TAREA--------
